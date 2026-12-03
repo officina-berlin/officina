@@ -1,7 +1,7 @@
 ---
 layout: layout.njk
 ---
-<div class="flex flex-col gap-20 md:gap-32 pb-20 bg-[url('/_assets/img/smiley.svg')] bg-left-top bg-no-repeat bg-size-[535px]">
+<div class="flex flex-col gap-20 md:gap-32 pb-20 bg-smiley bg-left-top bg-no-repeat bg-size-[535px]">
   {%- set heroText = content -%}
   {%- set heroAlt = ui.collectiveImageAlt -%}
   {% include 'page-hero.njk' %}
@@ -9,7 +9,7 @@ layout: layout.njk
     <div class="grid gap-x-12 gap-y-16 sm:grid-cols-2 md:grid-cols-3">
       {%- for collective in collections.collective | sortByPosition %}
       <div class="flex flex-col gap-3">
-        <div class="border-2 border-black rounded-xl overflow-hidden {{ ['-rotate-2', 'rotate-2', '-rotate-1'][loop.index0 % 3] }}">
+        <div class="border-2 border-ink rounded-xl overflow-hidden {{ ['-rotate-2', 'rotate-2', '-rotate-1'][loop.index0 % 3] }}">
           {% image collective.data.image, collective.data.name, 394, "w-full h-auto" %}
         </div>
         <div class="flex gap-2 items-baseline flex-wrap mt-4">

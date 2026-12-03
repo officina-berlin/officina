@@ -2,7 +2,7 @@
     links swap with `show:window:top` – `show:top` would scroll <main> to the
     top of the viewport and leave the header above it. -#}
 <header
-  class="flex bg-white xl:h-16 items-center border-b border-black"
+  class="flex bg-paper xl:h-16 items-center border-b border-ink"
 >
   <div
     class="w-full max-w-(--breakpoint-xl) relative mx-auto px-4 flex flex-col xl:flex-row"
@@ -12,7 +12,7 @@
         type="button"
         id="sidebar-open"
         aria-label="{{ ui.openSidebar }}"
-        class="flex mr-2 px-2 items-center xl:hidden text-black focus:outline-hidden focus:text-gray-700"
+        class="flex mr-2 px-2 items-center xl:hidden text-ink focus:outline-hidden focus:text-ink/70"
       >
         <svg
           class="fill-current w-4 h-4"
@@ -22,10 +22,13 @@
           <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"></path>
         </svg>
       </button>
+      {#- The animated logo is black on an opaque white background. In dark
+          mode `invert` makes that white on black, and `screen` drops the
+          black box into the paper colour behind it. -#}
       <a href="/{{ page.lang }}/" class="font-bold text-xl pt-1">
         <img
           src="/_assets/img/logo.gif"
-          class="object-contain h-10 w-auto xl:h-[59px]"
+          class="object-contain h-10 w-auto xl:h-[59px] dark:invert dark:mix-blend-screen"
           height="59"
           alt="Officina Kreuzberg"
           title="Officina Kreuzberg"
@@ -106,7 +109,7 @@
         hx-swap="outerHTML show:window:top"
         hx-push-url="true"
         data-ph-location="header"
-        class="w-2/3 xl:w-auto bg-black text-white border border-black rounded-xl py-2 px-4 my-2 xl:my-3 transition-colors duration-150 hover:bg-white hover:text-black"
+        class="w-2/3 xl:w-auto bg-ink text-paper border border-ink rounded-xl py-2 px-4 my-2 xl:my-3 transition-colors duration-150 hover:bg-paper hover:text-ink"
       >
         {{ menu.contact }}
       </a>

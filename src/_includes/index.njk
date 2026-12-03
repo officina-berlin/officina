@@ -9,62 +9,62 @@ layout: layout.njk
 {%- if features.room and room_title and room_image -%}
   {%- set offers = offers.concat([{ key: "room", title: room_title, content: room_content, image: room_image, alt: ui.roomImageAlt, price: room_price, cta: room_apply or apply_here, rotate: "-rotate-3" }]) -%}
 {%- endif -%}
-<div class="flex flex-col gap-20 md:gap-32 pb-20 bg-[url('/_assets/img/smiley.svg')] bg-left-top bg-no-repeat bg-size-[535px]">
+<div class="flex flex-col gap-20 md:gap-32 pb-20 bg-smiley bg-left-top bg-no-repeat bg-size-[535px]">
   {#- First screen: what this is, what it costs, the two next steps, and the
       people – the photos back up "run by the people who work here". #}
   <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4 mt-10 md:mt-16 flex flex-col md:flex-row gap-10 md:gap-12 md:items-center">
     <div class="md:w-[55%] flex flex-col gap-4">
-      <h1 class="font-bold font-hany text-4xl lg:text-5xl leading-tight text-black">
+      <h1 class="font-bold font-hany text-4xl lg:text-5xl leading-tight text-ink">
         {{ title | safe }}
       </h1>
       {% if subtitle %}
-      <p class="font-bold text-xl lg:text-2xl text-black">{{ subtitle }}</p>
+      <p class="font-bold text-xl lg:text-2xl text-ink">{{ subtitle }}</p>
       {% endif %}
       {% if price_from %}
-      <p class="self-start border-2 border-black rounded-xl bg-kobi px-3 py-1 -rotate-2 font-bold text-lg lg:text-xl">{{ price_from | safe }}</p>
+      <p class="self-start border-2 border-black rounded-xl bg-kobi text-black px-3 py-1 -rotate-2 font-bold text-lg lg:text-xl">{{ price_from | safe }}</p>
       {% endif %}
       <div class="flex flex-wrap gap-3 mt-2">
         <a
           href="#trial-calendar-box"
-          class="inline-block border border-black rounded-xl bg-black text-white px-4 py-2 transition-colors duration-150 hover:bg-white hover:text-black"
+          class="inline-block border border-ink rounded-xl bg-ink text-paper px-4 py-2 transition-colors duration-150 hover:bg-paper hover:text-ink"
         >{{ trial_cta or "Book a free trial day" }}</a>
         <a
           href="{{ formUrl }}"
           data-ph-location="hero"
-          class="inline-block border border-black rounded-xl px-4 py-2 transition-colors duration-150 hover:bg-black hover:text-white"
+          class="inline-block border border-ink rounded-xl px-4 py-2 transition-colors duration-150 hover:bg-ink hover:text-paper"
         >{{ apply_here or "Apply for a desk" }}</a>
       </div>
     </div>
     <div class="md:w-[45%] relative aspect-square shrink-0">
-      {% image "/src/_assets/images/uploads/IMG_3146.jpg", "", 600, "border-2 border-black rounded-xl absolute w-1/2 h-auto -rotate-4 left-[3%] bottom-[3%]" %}
-      {% image "/src/_assets/images/uploads/IMG_3153.jpg", ui.workspaceImageAlt, 600, "border-2 border-black rounded-xl absolute z-10 w-[70%] h-auto rotate-3 right-[8%] top-[5%]" %}
+      {% image "/src/_assets/images/uploads/IMG_3146.jpg", "", 600, "border-2 border-ink rounded-xl absolute w-1/2 h-auto -rotate-4 left-[3%] bottom-[3%]" %}
+      {% image "/src/_assets/images/uploads/IMG_3153.jpg", ui.workspaceImageAlt, 600, "border-2 border-ink rounded-xl absolute z-10 w-[70%] h-auto rotate-3 right-[8%] top-[5%]" %}
     </div>
   </div>
 
-  <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4 bg-[url('/_assets/img/desk.svg')] bg-no-repeat bg-right-bottom bg-size-[45%]">
+  <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4 bg-desk bg-no-repeat bg-right-bottom bg-size-[45%]">
     <div class="md:w-1/2 flex flex-col gap-4">
-      <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-black">
+      <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-ink">
         {{ about_title or "About us" }}
       </h2>
-      <div class="text-sm md:text-base text-black space-y-3">
+      <div class="text-sm md:text-base text-ink space-y-3">
         {{ content | safe }}
       </div>
       <div>
-        <a href="/{{ page.lang }}/about" class="inline-block border border-black rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-black hover:text-white">{{ about_cta or "More about us" }}</a>
+        <a href="/{{ page.lang }}/about" class="inline-block border border-ink rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-ink hover:text-paper">{{ about_cta or "More about us" }}</a>
       </div>
     </div>
   </div>
 
   <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4 flex flex-col gap-12">
     <div class="flex flex-col gap-4">
-      <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-black">
+      <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-ink">
         {{ join_title or "Join us" }}
       </h2>
     </div>
     <div class="grid gap-12 {{ "md:grid-cols-3" if offers | length > 2 else "md:grid-cols-2" }}">
       {%- for offer in offers %}
       <div class="flex flex-col gap-4">
-        <div class="border-2 border-black rounded-xl overflow-hidden {{ offer.rotate }}">
+        <div class="border-2 border-ink rounded-xl overflow-hidden {{ offer.rotate }}">
           {% image offer.image, offer.alt, 600, "w-full aspect-[4/3] object-cover" %}
         </div>
         <h3 class="text-3xl font-hany mt-4">{{ offer.title }}</h3>
@@ -74,7 +74,7 @@ layout: layout.njk
           <a
             href="{{ formUrl }}"
             data-ph-location="{{ offer.key }}"
-            class="inline-block border border-black rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-black hover:text-white"
+            class="inline-block border border-ink rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-ink hover:text-paper"
           >{{ offer.cta or "Apply here" }}</a>
         </div>
       </div>
@@ -84,14 +84,14 @@ layout: layout.njk
 
   <div class="flex flex-col gap-8 scroll-mt-8" id="trial-calendar-box">
     <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4 flex flex-col gap-4">
-      <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-black">
+      <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-ink">
         {{ trial_title or "Book a trial day" }}
       </h2>
       <p class="md:max-w-2xl">{{ trial_day_info }}</p>
       {#- Google only hears about the visitor once they ask for the calendar
           (see the privacy policy): the iframe has no src until this button is
           clicked, and index.js swaps the two. #}
-      <div data-calendar-consent class="md:max-w-2xl border-2 border-black rounded-xl p-6 flex flex-col gap-4 items-start">
+      <div data-calendar-consent class="md:max-w-2xl border-2 border-ink rounded-xl p-6 flex flex-col gap-4 items-start">
         <p class="text-sm">
           {{ ui.calendarNotice }}
           <a href="/{{ page.lang }}/privacy" class="underline underline-offset-4">{{ ui.privacyPolicy }}</a>
@@ -99,7 +99,7 @@ layout: layout.njk
         <button
           type="button"
           data-load-calendar
-          class="cursor-pointer inline-block border border-black rounded-xl bg-black text-white px-3 py-1 transition-colors duration-150 hover:bg-white hover:text-black"
+          class="cursor-pointer inline-block border border-ink rounded-xl bg-ink text-paper px-3 py-1 transition-colors duration-150 hover:bg-paper hover:text-ink"
         >{{ ui.calendarLoad }}</button>
       </div>
     </div>
@@ -122,7 +122,7 @@ layout: layout.njk
   {%- set faqItems = (faq or []) if features.room else ((faq or []) | rejectattr("room")) %}
   {% if faqItems | length %}
   <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4" id="faq">
-    <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-black mb-8">
+    <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-ink mb-8">
       {{ faq_title or "Questions & answers" }}
     </h2>
     {#- The answers live in <details>, and not every crawler opens those – keep
@@ -131,7 +131,7 @@ layout: layout.njk
     {% if keyFacts %}
     <p class="md:max-w-2xl mb-8">{{ keyFacts | safe }}</p>
     {% endif %}
-    <div class="md:max-w-2xl border-t border-b border-black divide-y divide-black">
+    <div class="md:max-w-2xl border-t border-b border-ink divide-y divide-ink">
       {%- for item in faqItems %}
       <details class="group py-4">
         <summary class="cursor-pointer font-bold text-lgc list-none flex justify-between items-center gap-4">

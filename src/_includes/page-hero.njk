@@ -12,24 +12,24 @@
     word wider than the whole column, should the CMS ever get a longer one. -#}
 <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4 mt-10 md:mt-16 flex flex-col md:flex-row gap-12 md:items-center">
   <div class="{{ 'md:w-3/5' if image else 'md:w-2/3' }} @container flex flex-col gap-4">
-    <h1 class="font-bold font-hany text-[length:min(var(--text-4xl),10cqi)] lg:text-5xl leading-tight text-black break-words">
+    <h1 class="font-bold font-hany text-[length:min(var(--text-4xl),10cqi)] lg:text-5xl leading-tight text-ink break-words">
       {{ title }}
     </h1>
-    <div class="text-sm md:text-base text-black space-y-3">
+    <div class="text-sm md:text-base text-ink space-y-3">
       {{ heroText | safe }}
     </div>
     {% if heroCtaHref %}
     <div>
       <a
         href="{{ heroCtaHref }}"
-        class="inline-block border border-black rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-black hover:text-white"
+        class="inline-block border border-ink rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-ink hover:text-paper"
       >{{ heroCta }}</a>
     </div>
     {% endif %}
   </div>
   {% if image %}
   <div class="md:w-2/5 px-4 md:px-0">
-    <div class="border-2 border-black rounded-xl overflow-hidden rotate-3">
+    <div class="border-2 border-ink rounded-xl overflow-hidden rotate-3">
       {% image image, heroAlt, 600, "w-full h-auto" %}
     </div>
   </div>

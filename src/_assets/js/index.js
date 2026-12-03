@@ -44,6 +44,70 @@ document.addEventListener('click', function (event) {
   }
 });
 
+// Colour theme
+//
+// Auto follows the OS and stores nothing. Light and Dark are remembered in
+// localStorage and set as `data-theme` on <html>, which the `dark` variant in
+// styles.css reads; the inline script at the top of layout.njk puts a stored
+// choice back before the first paint. <html> is never swapped by htmx, so the
+// attribute is the one place to read the current choice from.
+const THEME_KEY = 'officina-theme';
+
+// A boosted link inside <main> swaps the whole body, footer included, back to
+// the server-rendered Auto – hence htmx:load, scoped like the map.
+function syncThemeSwitch(root) {
+  const current = document.documentElement.dataset.theme || 'auto';
+  for (const button of root.querySelectorAll('[data-theme-choice]')) {
+    button.setAttribute(
+      'aria-pressed',
+      String(button.dataset.themeChoice === current)
+    );
+  }
+}
+
+// The browser's toolbar colour. The two theme-color metas only know the OS
+// setting, so once the page is up they both get whatever paper is showing.
+function syncThemeColor() {
+  const paper = getComputedStyle(document.documentElement)
+    .getPropertyValue('--color-paper')
+    .trim();
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.content = paper;
+  }
+}
+
+document.body.addEventListener('htmx:load', function (event) {
+  syncThemeSwitch(event.target);
+});
+
+window
+  .matchMedia('(prefers-color-scheme: dark)')
+  .addEventListener('change', syncThemeColor);
+syncThemeColor();
+
+document.addEventListener('click', function (event) {
+  if (!(event.target instanceof Element)) return;
+
+  const button = event.target.closest('[data-theme-choice]');
+  if (!button) return;
+
+  const choice = button.dataset.themeChoice;
+  const root = document.documentElement;
+
+  if (choice === 'auto') delete root.dataset.theme;
+  else root.dataset.theme = choice;
+
+  // Private windows and blocked storage throw here; the choice then lasts
+  // until the next full page load, which is fine.
+  try {
+    if (choice === 'auto') localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, choice);
+  } catch (error) {}
+
+  syncThemeSwitch(document);
+  syncThemeColor();
+});
+
 // Posthog
 //
 // `cookieless_mode: 'on_reject'` means every visitor is counted from their very

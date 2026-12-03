@@ -1,6 +1,6 @@
 <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4 flex flex-col md:flex-row gap-12 md:items-center" id="contact">
   <div class="md:w-1/2 flex flex-col gap-4">
-    <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-black">
+    <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-ink">
       {{ contact_title or "Get in touch" }}
     </h2>
     <p>
@@ -9,7 +9,7 @@
     <div>
       <a
         href="/{{ page.lang }}/apply/"
-        class="inline-block border border-black rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-black hover:text-white"
+        class="inline-block border border-ink rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-ink hover:text-paper"
       >{{ contact_cta or "Click here for the form" }}</a>
     </div>
   </div>
@@ -17,6 +17,6 @@
       through a CSS rotation. `z-0` keeps its panes (z-index 400+) under the
       header and the cookie banner. #}
   <div class="md:w-1/2 w-full">
-    <div id="map" class="relative z-0 h-80 md:h-96 border-2 border-black rounded-xl overflow-hidden"></div>
+    <div id="map" class="relative z-0 h-80 md:h-96 border-2 border-ink rounded-xl overflow-hidden"></div>
   </div>
 </div>

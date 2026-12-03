@@ -46,6 +46,18 @@
       name="viewport"
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
+    {#- The theme picked in the footer, put back on <html> before anything is
+        painted, so that a dark choice never flashes white. Ahead of the
+        stylesheets, which an inline script would otherwise wait for. The
+        switch itself is in index.js. -#}
+    <script>
+      try {
+        var theme = localStorage.getItem('officina-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch (e) {}
+    </script>
     <title>{{ pageTitle }}</title>
     <meta name="description" content="{{ pageDescription }}" />
     <meta name="keywords" content="officina, berlin, kreuzberg, neukölln, coworking, co-working, shared workspace, desk" />
@@ -101,7 +113,10 @@
       href="/_assets/img/favicon/apple-touch-icon.png"
     />
     <meta name="msapplication-TileColor" content="#da532c" />
-    <meta name="theme-color" content="#ffffff" />
+    {#- The paper colours from styles.css. These follow the OS; index.js
+        overrides both when the visitor picks a theme in the footer. -#}
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href="/_assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/_assets/fonts/Hany-m.otf" as="font" type="font/otf" crossorigin />
     <link rel="stylesheet" href="/css/leaflet.css" type="text/css" />
@@ -150,7 +165,7 @@
     }
     </script>
   </head>
-  <body class="text-gray-900 leading-normal font-sans overflow-x-hidden">
+  <body class="bg-paper text-gray-900 dark:text-ink leading-normal font-sans overflow-x-hidden">
     {#- The language switch, in the header and the footer. Stay on the same page
         when the other language has it, instead of throwing the visitor back to
         the home page. `locale_links` lists only the *other* locales that

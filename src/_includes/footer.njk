@@ -13,7 +13,7 @@
           target="_blank"
           rel="noopener"
         >
-          <img src="/_assets/img/fb.svg" class="inline" alt="Facebook logo" />
+          <img src="/_assets/img/fb.svg" class="inline dark:invert" alt="Facebook logo" />
           <span class="ml-2">Facebook</span>
         </a>
         <a
@@ -23,14 +23,27 @@
           target="_blank"
           rel="noopener"
         >
-          {% image "./src/_assets/img/insta.png", "Instagram logo", 20, "inline"
+          {% image "./src/_assets/img/insta.png", "Instagram logo", 20, "inline dark:invert"
           %}
           <span class="ml-2">Instagram</span>
         </a>
         <a href="mailto:hello@officina.berlin" data-ph-location="footer" class="ml-2">
-          {% image "./src/_assets/img/mail.png", "Email logo", 20, "inline" %}
+          {% image "./src/_assets/img/mail.png", "Email logo", 20, "inline dark:invert" %}
           <span class="ml-2">{{ ui.emailLabel }}</span>
         </a>
+      </div>
+      {#- Colour theme. Auto is pressed here; index.js moves `aria-pressed` to
+          the visitor's stored choice, and back after a boosted link from
+          <main> re-renders the footer. -#}
+      <div role="group" aria-label="{{ ui.themeLabel }}" class="mt-4 inline-flex border border-ink rounded-xl overflow-hidden text-xs font-bold">
+        {%- for choice in [["auto", ui.themeAuto], ["light", ui.themeLight], ["dark", ui.themeDark]] %}
+        <button
+          type="button"
+          data-theme-choice="{{ choice[0] }}"
+          aria-pressed="{{ 'true' if choice[0] == 'auto' else 'false' }}"
+          class="cursor-pointer px-3 py-1 transition-colors duration-150 not-aria-pressed:hover:text-blue-custom aria-pressed:bg-ink aria-pressed:text-paper"
+        >{{ choice[1] }}</button>
+        {%- endfor %}
       </div>
       <div class="mt-4 text-xs">
         <span>{{ ui.creditsDesignedBy }} </span>

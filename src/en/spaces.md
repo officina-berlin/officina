@@ -29,8 +29,10 @@ rooms:
       - Two developing tanks, two films each
       - Glass sheets for contact prints
       - Tongs, beakers and a funnel
-    image: ''
-    image_alt: ''
+    image: /src/_assets/images/uploads/basement-darkroom.jpg
+    image_alt: >-
+      Prints in the developing trays and drying on a line in the darkroom at
+      Officina Kreuzberg
     price: ''
     cta: Ask about the darkroom
     mail_subject: Darkroom at Officina
@@ -38,13 +40,14 @@ rooms:
     title: Workshop room
     content: >-
       A brick-walled room in the basement with tables, chairs, a sofa, a
-      projector and a screen. It has hosted film screenings, concerts, workshops
+      projector, a screen and speakers. It has hosted film screenings, concerts, workshops
       and parties. Book it for a session, a whole day or your own event – tell
       us what you're planning.
     equipment:
       - Tables and chairs
       - A sofa
       - A video projector and a screen
+      - Speakers
     image: /src/_assets/images/uploads/basement-party.jpg
     image_alt: A party in the workshop room at Officina Kreuzberg
     price: ''

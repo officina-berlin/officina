@@ -31,8 +31,10 @@ rooms:
       - Zwei Entwicklungsdosen für je zwei Filme
       - Glasplatten für Kontaktabzüge
       - Zangen, Messbecher und ein Trichter
-    image: ''
-    image_alt: ''
+    image: /src/_assets/images/uploads/basement-darkroom.jpg
+    image_alt: >-
+      Abzüge in den Entwicklerschalen und an der Leine in der Dunkelkammer von
+      Officina Kreuzberg
     price: ''
     cta: Nach der Dunkelkammer fragen
     mail_subject: Dunkelkammer bei Officina
@@ -40,13 +42,14 @@ rooms:
     title: Workshopraum
     content: >-
       Ein Kellerraum mit Backsteinwänden, mit Tischen, Stühlen, einem Sofa,
-      einem Beamer und einer Leinwand. Hier gab es schon Filmabende, Konzerte,
+      einem Beamer, einer Leinwand und Lautsprechern. Hier gab es schon Filmabende, Konzerte,
       Workshops und Partys. Buch ihn für einen Termin, einen ganzen Tag oder
       deine eigene Veranstaltung – erzähl uns, was du vorhast.
     equipment:
       - Tische und Stühle
       - Ein Sofa
       - Beamer und Leinwand
+      - Lautsprecher
     image: /src/_assets/images/uploads/basement-party.jpg
     image_alt: Eine Party im Workshopraum von Officina Kreuzberg
     price: ''

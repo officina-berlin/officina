@@ -42,7 +42,7 @@ about_cta: Mehr über uns
 join_title: Mach mit
 trial_title: Probetag buchen
 trial_cta: Kostenlosen Probetag buchen
-apply_here: Platz anfragen
+apply_here: Arbeitsplatz anfragen
 room_apply: Zimmer anfragen
 trial_day_info: >-
   Noch unsicher? Komm für einen kostenlosen Probetag vorbei, arbeite mit uns und

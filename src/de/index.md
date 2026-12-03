@@ -11,7 +11,7 @@ meta_description: >-
   kostenlosen Probetag.
 meta_description_room: >-
   Selbstverwalteter Coworking Space am Hermannplatz in Berlin. Fix Desks, Flex
-  Desks und ein eigenes Zimmer für bis zu drei Personen. Zugang rund um die Uhr,
+  Desks und ein eigenes Zimmer für zwei bis drei Personen. Zugang rund um die Uhr,
   große Küche, Terrasse. Komm zum kostenlosen Probetag.
 image: /src/_assets/images/uploads/officina_space_web_2.jpg
 fix_desk_title: Fix Desk
@@ -29,12 +29,12 @@ flex_desk_image: /src/_assets/img/flex-desk.webp
 flex_desk_price: 155 €/Monat<br/>inkl. MwSt.
 room_title: Eigenes Zimmer
 room_content: >-
-  <strong>Ab November 2026 frei.</strong> Ein separater Raum mit Tür, für bis zu
-  drei Personen: ein kleines Team, eine Studiopraxis oder Freelancer*innen, die
-  Ruhe und Wandfläche brauchen. Ein Preis für das Zimmer, egal ob ihr zu dritt
-  seid oder allein. Alles, was es auch an den Schreibtischen gibt – Zugang rund
-  um die Uhr, Küche, Terrasse, Internet – und ihr seid Teil des Kollektivs wie
-  alle anderen.
+  <strong>Ab Januar 2027 frei.</strong> Ein separater Raum mit Tür, für zwei
+  Personen, zur Not auch drei: ein kleines Team, eine Studiopraxis oder
+  Freelancer*innen, die Ruhe und Wandfläche brauchen. Ein Preis für das Zimmer,
+  egal wie viele ihr seid. Alles, was es auch an den Schreibtischen gibt –
+  Zugang rund um die Uhr, Küche, Terrasse, Internet – und ihr seid Teil des
+  Kollektivs wie alle anderen.
 room_image: /src/_assets/img/rent-space.webp
 room_price: 600 €/Monat<br/>inkl. MwSt.
 about_title: Über uns
@@ -57,7 +57,7 @@ key_facts: >-
   uns und bleib zum Mittagessen.
 key_facts_room: >-
   Kurz gefasst: Ein Fix Desk kostet 255 € im Monat, ein Flex Desk 155 € im Monat
-  und das eigene Zimmer 600 € im Monat für bis zu drei Personen, jeweils inkl.
+  und das eigene Zimmer 600 € im Monat für zwei bis drei Personen, jeweils inkl.
   MwSt. Keine Kaution und keine Mindestlaufzeit – die Kündigungsfrist beträgt
   einen Monat beim Flex Desk und drei Monate beim Fix Desk. Wir sind in der
   Jahnstraße 13, 10967 Berlin, ein paar Minuten vom Hermannplatz (U7, U8), und
@@ -75,7 +75,7 @@ faq:
       Preise inkl. MwSt.
     a_room: >-
       Ein Fix Desk kostet 255 € im Monat, ein Flex Desk 155 € im Monat und das
-      eigene Zimmer 600 € im Monat für bis zu drei Personen. Alle Preise inkl.
+      eigene Zimmer 600 € im Monat für zwei bis drei Personen. Alle Preise inkl.
       MwSt.
   - q: Was ist der Unterschied zwischen Fix Desk und Flex Desk?
     a: >-
@@ -143,9 +143,10 @@ faq:
   - q: Ab wann ist das eigene Zimmer frei?
     room: true
     a: >-
-      Ab November 2026. Es bietet Platz für bis zu drei Personen, und der Preis
-      – 600 € im Monat inkl. MwSt. – gilt für das Zimmer, egal ob ihr zu dritt
-      seid oder allein. Bewirb dich über das Formular und erwähne das Zimmer.
+      Ab Januar 2027. Es ist für zwei Personen gedacht, zur Not passt auch eine
+      dritte dazu, und der Preis – 600 € im Monat inkl. MwSt. – gilt für das
+      Zimmer, egal wie viele ihr seid. Bewirb dich über das Formular und wähl
+      dort das Zimmer aus.
   - q: Kann ich bei Officina eine Veranstaltung machen?
     a: >-
       Mitglieder und Freund*innen können den Raum für Workshops, Fundraiser,

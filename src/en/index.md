@@ -10,13 +10,13 @@ meta_description: >-
   with 24/7 access, a big kitchen and a terrace. Come for a free trial day.
 meta_description_room: >-
   Member-run coworking space near Hermannplatz, Berlin. Fix desks, flex desks
-  and a private room for up to three people. 24/7 access, big kitchen, terrace.
-  Come for a free trial day.
+  and a private room for two to three people. 24/7 access, big kitchen,
+  terrace. Come for a free trial day.
 image: /src/_assets/images/uploads/officina_space_web_2.jpg
 availability: 'Currently available: fix desks and flex desks.'
 availability_room: >-
-  Currently available: fix desks, flex desks and, from November, one private
-  room for up to three people.
+  Currently available: fix desks, flex desks and, from January 2027, one
+  private room for two to three people.
 fix_desk_title: Fix desk
 fix_desk_content: >-
   Your own desk, all the time. Leave your screen, books and gear, come and go
@@ -32,11 +32,11 @@ flex_desk_image: /src/_assets/img/flex-desk.webp
 flex_desk_price: 155 €/month<br/>incl. VAT
 room_title: Private room
 room_content: >-
-  <strong>Available from November 2026.</strong> A separate room with a door,
-  for up to three people: a small team, a studio practice, or a freelancer who
-  wants quiet and wall space. One price for the room, whether you're one person
-  or three. Everything the desks get – 24/7 access, kitchen, terrace, internet –
-  and you're part of the collective like everyone else.
+  <strong>Available from January 2027.</strong> A separate room with a door,
+  for two people – three at a push: a small team, a studio practice, or a pair
+  of freelancers who want quiet and wall space. One price for the room, however
+  many of you there are. Everything the desks get – 24/7 access, kitchen,
+  terrace, internet – and you're part of the collective like everyone else.
 room_image: /src/_assets/img/rent-space.webp
 room_price: 600 €/month<br/>incl. VAT
 about_title: About us
@@ -58,7 +58,7 @@ key_facts: >-
   free: work with us for a day and stay for lunch.
 key_facts_room: >-
   The short version: a fix desk is 255 € a month, a flex desk 155 € a month and
-  the private room 600 € a month for up to three people, all including VAT. No
+  the private room 600 € a month for two to three people, all including VAT. No
   deposit and no minimum term – the notice period is one month for a flex desk
   and three months for a fix desk. We're at Jahnstraße 13, 10967 Berlin, a few
   minutes from Hermannplatz (U7, U8), and the trial day is free: work with us
@@ -75,7 +75,7 @@ faq:
       include VAT.
     a_room: >-
       A fix desk is 255 € a month, a flex desk 155 € a month, and the private
-      room 600 € a month for up to three people. All prices include VAT.
+      room 600 € a month for two to three people. All prices include VAT.
   - q: What's the difference between a fix desk and a flex desk?
     a: >-
       A fix desk is yours alone: leave your screen, books and gear, and come in
@@ -136,9 +136,9 @@ faq:
   - q: When is the private room available?
     room: true
     a: >-
-      From November 2026. It fits up to three people, and the price – 600 € a
-      month including VAT – is for the room, whether you're one person or
-      three. Apply via the form and mention the room.
+      From January 2027. It's made for two people and fits a third at a push,
+      and the price – 600 € a month including VAT – is for the room, however
+      many of you there are. Apply via the form and pick the room.
   - q: Can I host an event at Officina?
     a: >-
       Members and friends can use the space for workshops, fundraisers,

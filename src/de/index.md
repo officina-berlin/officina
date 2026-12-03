@@ -44,6 +44,11 @@ trial_title: Probetag buchen
 trial_cta: Kostenlosen Probetag buchen
 apply_here: Arbeitsplatz anfragen
 room_apply: Zimmer anfragen
+spaces_teaser: >-
+  Außerdem im Keller: eine Schwarzweiß-Dunkelkammer und ein Workshopraum für
+  Filmabende und Workshops – für einzelne Termine oder tageweise buchbar, auch
+  ohne Mitgliedschaft.
+spaces_cta: Zu den Räumen
 trial_day_info: >-
   Noch unsicher? Komm für einen kostenlosen Probetag vorbei, arbeite mit uns und
   bleib zum Mittagessen. Such dir unten einen Termin aus.
@@ -152,6 +157,13 @@ faq:
       Mitglieder und Freund*innen können den Raum für Workshops, Fundraiser,
       Partys und Ähnliches nutzen. <a href="mailto:hello@officina.berlin"
       class="underline">Schreib uns</a>, was du vorhast.
+  - q: Kann ich die Dunkelkammer oder den Workshopraum mieten?
+    spaces: true
+    a: >-
+      Ja, auch ohne Schreibtisch bei uns. Dunkelkammer und Workshopraum im
+      Keller kannst du für einzelne Termine, tageweise oder nach Absprache
+      buchen. <a href="/de/spaces/" class="underline">Schau dir an, was es
+      gibt</a>, und schreib uns wegen des Preises.
   - q: Gibt es die Künstlerresidenz noch?
     a: >-
       Sie pausiert seit 2021, und wir planen, sie 2027 wieder aufzunehmen. Die

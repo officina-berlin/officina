@@ -46,6 +46,11 @@ trial_title: Book a trial day
 trial_cta: Book a free trial day
 apply_here: Apply for a desk
 room_apply: Apply for the room
+spaces_teaser: >-
+  Also in the basement: a black-and-white darkroom and a workshop room for
+  screenings and workshops – bookable by the session or by the day, for members
+  and non-members.
+spaces_cta: See the rooms
 trial_day_info: >-
   Not sure yet? Come for a free trial day, work with us, stay for lunch. Pick a
   slot below.
@@ -144,6 +149,13 @@ faq:
       Members and friends can use the space for workshops, fundraisers,
       parties and the like. <a href="mailto:hello@officina.berlin"
       class="underline">Write to us</a> with your idea.
+  - q: Can I rent the darkroom or the workshop room?
+    spaces: true
+    a: >-
+      Yes, and you don't need a desk here to do it. The darkroom and the
+      workshop room in the basement can be booked by the session, by the day
+      or on demand. <a href="/en/spaces/" class="underline">See what's
+      there</a> and write to us for a price.
   - q: Do you still run the artist residency?
     a: >-
       It has been on pause since 2021, and we're planning to bring it back in

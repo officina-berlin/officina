@@ -2,6 +2,14 @@
   publish = "_site/"
   command = "npm run build"
 
+# Deploy previews (one per pull request) build with the feature flags from
+# src/_data/features.js switched on, so the collective can review the private
+# room and the darkroom & workshop room before they go live. Production is not
+# affected. Remove a line once its flag is on by default.
+[context.deploy-preview.environment]
+  SHOW_ROOM = "true"
+  SHOW_SPACES = "true"
+
 # Content negotiation for home page
 [[redirects]]
   from = "/"

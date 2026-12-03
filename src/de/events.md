@@ -10,6 +10,10 @@ meta_description: >-
 image: /src/_assets/images/uploads/whatsapp-image-2021-03-22-at-15.40.46.jpeg
 contact_cta: Schreib uns
 past_events_title: Was hier schon stattgefunden hat
+spaces_teaser: >-
+  Du planst einen Filmabend, einen Workshop oder ein kleines Konzert? Den
+  Workshopraum im Keller kannst du für einzelne Termine oder tageweise buchen.
+spaces_cta: Zum Workshopraum
 ---
 
 Ein paar Mal im Jahr öffnen wir die Türen für die Nachbarschaft: Tage der offenen Tür, Partys, Fundraiser, Workshops und Ausstellungen bei 48 Stunden Neukölln. Mitglieder und Freund\*innen können den Raum auch für ihre eigenen Veranstaltungen nutzen – wenn du eine Idee hast, melde dich.

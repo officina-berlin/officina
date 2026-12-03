@@ -7,6 +7,13 @@ layout: layout.njk
   {%- set heroCta = contact_cta or "Get in touch" -%}
   {%- set heroCtaHref = "mailto:hello@officina.berlin?subject=" + (ui.eventMailSubject | urlencode) -%}
   {% include 'page-hero.njk' %}
+  {%- if features.spaces and spaces_teaser %}
+  <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4">
+    {%- set spacesTeaser = spaces_teaser -%}
+    {%- set spacesCta = spaces_cta or "See the workshop room" -%}
+    {% include 'spaces-teaser.njk' %}
+  </div>
+  {%- endif %}
   <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4 flex flex-col gap-12">
     <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-ink">
       {{ past_events_title or "What we've hosted" }}

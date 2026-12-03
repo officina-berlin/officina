@@ -42,6 +42,9 @@ collections:
           - { label: 'Room price', name: 'room_price', widget: 'string', required: false }
           - { label: 'Desk button label', name: 'apply_here', widget: 'string' }
           - { label: 'Room button label', name: 'room_apply', widget: 'string', required: false }
+          # Hidden by the `spaces` feature flag in src/_data/features.js
+          - { label: 'Darkroom & workshop room – line under the desks', name: 'spaces_teaser', widget: 'text', required: false }
+          - { label: 'Darkroom & workshop room – button', name: 'spaces_cta', widget: 'string', required: false }
           - { label: 'Trial day title', name: 'trial_title', widget: 'string', required: false }
           - { label: 'Trial day button (first screen)', name: 'trial_cta', widget: 'string', required: false }
           - { label: 'Trial day info', name: 'trial_day_info', widget: 'string' }
@@ -57,6 +60,7 @@ collections:
               - { label: 'Answer (HTML links allowed)', name: 'a', widget: 'text' }
               - { label: 'Answer – used instead while the room is on offer', name: 'a_room', widget: 'text', required: false }
               - { label: 'Only show while the room is on offer', name: 'room', widget: 'boolean', required: false, default: false }
+              - { label: 'Only show while the darkroom & workshop room are on offer', name: 'spaces', widget: 'boolean', required: false, default: false }
       - label: 'About'
         name: 'about'
         file: 'src/en/about.md'
@@ -146,6 +150,38 @@ collections:
           - { label: 'Featured image', name: 'image', widget: 'image' }
           - { label: 'Contact button label', name: 'contact_cta', widget: 'string', required: false }
           - { label: 'Past events section title', name: 'past_events_title', widget: 'string', required: false }
+          # Hidden by the `spaces` feature flag in src/_data/features.js
+          - { label: 'Workshop room – line under the intro', name: 'spaces_teaser', widget: 'text', required: false }
+          - { label: 'Workshop room – button', name: 'spaces_cta', widget: 'string', required: false }
+      # Only published while the `spaces` feature flag in src/_data/features.js is on.
+      - label: 'Darkroom & workshop room'
+        name: 'spaces'
+        file: 'src/en/spaces.md'
+        extension: md
+        fields:
+          - { label: 'Title (H1)', name: 'title', widget: 'string' }
+          - { label: 'SEO title (browser tab / Google)', name: 'seo_title', widget: 'string' }
+          - { label: 'SEO description (Google snippet)', name: 'meta_description', widget: 'text' }
+          - { label: 'Intro', name: 'body', widget: 'markdown' }
+          - { label: 'Featured image', name: 'image', widget: 'image' }
+          - { label: 'Featured image description (alt text)', name: 'image_alt', widget: 'string' }
+          - { label: 'Button label', name: 'contact_cta', widget: 'string', required: false }
+          - { label: 'Email subject (top button)', name: 'mail_subject', widget: 'string', required: false }
+          - { label: 'Shown instead of an empty price', name: 'price_on_request', widget: 'string', required: false }
+          - { label: "'What's there' title", name: 'equipment_title', widget: 'string', required: false }
+          - label: 'Rooms'
+            name: 'rooms'
+            widget: 'list'
+            fields:
+              - { label: 'Anchor (lowercase, no spaces – e.g. darkroom)', name: 'id', widget: 'string', required: false }
+              - { label: 'Title', name: 'title', widget: 'string' }
+              - { label: 'Text (HTML allowed)', name: 'content', widget: 'text' }
+              - { label: "What's there", name: 'equipment', widget: 'list', required: false, field: { label: 'Item', name: 'item', widget: 'string' } }
+              - { label: 'Photo (optional)', name: 'image', widget: 'image', required: false }
+              - { label: 'Photo description (alt text)', name: 'image_alt', widget: 'string', required: false }
+              - { label: 'Price (empty: "Price on request")', name: 'price', widget: 'string', required: false }
+              - { label: 'Button label', name: 'cta', widget: 'string', required: false }
+              - { label: 'Email subject', name: 'mail_subject', widget: 'string', required: false }
       - label: 'Artist residency (archive)'
         name: 'Artists'
         file: 'src/en/artists.md'

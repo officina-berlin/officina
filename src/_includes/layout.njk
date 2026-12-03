@@ -153,6 +153,13 @@
       },
       "priceRange": {{ (flexDeskPrice ~ " € – " ~ (roomPrice if features.room else fixDeskPrice) ~ " € per month") | dump | safe }},
       "currenciesAccepted": "EUR",
+      {%- if features.spaces %}
+      {#- No price yet, so amenities rather than offers. #}
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Black-and-white darkroom", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Workshop room with projector and screen", "value": true }
+      ],
+      {%- endif %}
       "makesOffer": [
         {{ offer("Fix desk", "Your own desk in the shared workspace, kept between visits, with 24/7 access.", fixDeskPrice) }},
         {{ offer("Flex desk", "A desk shared with other members, for three days a week plus weekends.", flexDeskPrice) }}{% if features.room %},

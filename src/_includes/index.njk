@@ -80,6 +80,11 @@ layout: layout.njk
       </div>
       {%- endfor %}
     </div>
+    {%- if features.spaces and spaces_teaser %}
+    {%- set spacesTeaser = spaces_teaser -%}
+    {%- set spacesCta = spaces_cta or "See the rooms" -%}
+    {% include 'spaces-teaser.njk' %}
+    {%- endif %}
   </div>
 
   <div class="flex flex-col gap-8 scroll-mt-8" id="trial-calendar-box">
@@ -119,7 +124,9 @@ layout: layout.njk
     <!-- end Google Calendar Appointment Scheduling -->
   </div>
 
-  {%- set faqItems = (faq or []) if features.room else ((faq or []) | rejectattr("room")) %}
+  {%- set faqItems = faq or [] %}
+  {%- if not features.room %}{% set faqItems = faqItems | rejectattr("room") %}{% endif %}
+  {%- if not features.spaces %}{% set faqItems = faqItems | rejectattr("spaces") %}{% endif %}
   {% if faqItems | length %}
   <div class="max-w-(--breakpoint-lg) w-full mx-auto px-4" id="faq">
     <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-ink mb-8">

@@ -1,0 +1,10 @@
+{#- Pointer to the darkroom & workshop room page, on the home and events pages.
+    Only include it while `features.spaces` is on – the page does not exist
+    otherwise. Set `spacesTeaser` (HTML) and `spacesCta` before including. -#}
+<div class="border-2 border-ink rounded-xl p-6 flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+  <p class="md:max-w-2xl">{{ spacesTeaser | safe }}</p>
+  <a
+    href="/{{ page.lang }}/spaces/"
+    class="shrink-0 self-start md:self-auto inline-block border border-ink rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-ink hover:text-paper"
+  >{{ spacesCta }}</a>
+</div>

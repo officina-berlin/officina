@@ -30,6 +30,12 @@ Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und stabilen 
 
 Alle Schriften liegen auf unserem eigenen Server. Beim Laden der Seite wird keine Verbindung zu Google Fonts oder anderen Schriftanbietern aufgebaut.
 
+## Farbschema
+
+Wenn du unten auf der Seite „Hell“ oder „Dunkel“ wählst, merkt sich dein Browser diese Wahl im Local Storage, damit die nächste Seite in denselben Farben erscheint. Die Einstellung bleibt auf deinem Gerät und wird weder an uns noch an Dritte übertragen. Mit „Auto“ wird sie wieder gelöscht; die Seite folgt dann der Einstellung deines Geräts.
+
+Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG: Das Speichern ist unbedingt erforderlich, um die von dir gewählte Einstellung bereitzustellen.
+
 ## Reichweitenmessung mit PostHog
 
 Wir nutzen PostHog (PostHog Inc., USA), um zu verstehen, wie die Website genutzt wird. Die Daten werden auf Servern in der EU (Frankfurt am Main) verarbeitet.

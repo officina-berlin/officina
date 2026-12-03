@@ -39,6 +39,12 @@
   --font-sans: Inter, 'Helvetica Neue', Arial, sans-serif;
   --font-hany: Hany, Inter, sans-serif;
 
+  /* The two colours that flip in dark mode (see the end of this file): `ink`
+     for text and borders, `paper` for backgrounds. Plain `black` and `white`
+     stay put, which is what the pink `kobi` surfaces want. */
+  --color-ink: #000;
+  --color-paper: #fff;
+
   --color-kobi: #efb0ca;
   --color-salmon: #f7c2aa;
   --color-blue-custom: #4d4dc3;
@@ -96,4 +102,55 @@ html {
 /* FAQ accordion: hide the default disclosure triangle (Safari) */
 summary::-webkit-details-marker {
   display: none;
+}
+
+/* Dark mode
+   Auto follows the OS. Choosing Light or Dark in the footer sets
+   `data-theme` on <html> (index.js, and the inline script at the top of
+   layout.njk restores it before the first paint), which wins over the OS. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(
+        :root:not([data-theme='light']),
+        :root:not([data-theme='light']) *
+      ) {
+      @slot;
+    }
+  }
+}
+
+/* Most of the site is ink on paper, so dark mode is mostly these two
+   swapping. `blue-custom` is only a hover colour, and too dark to read on the
+   dark paper. */
+:root {
+  color-scheme: light;
+
+  @variant dark {
+    color-scheme: dark;
+    --color-ink: #ededed;
+    --color-paper: #121212;
+    --color-blue-custom: #9d9df2;
+  }
+}
+
+/* The doodles behind the page heads are #F2F2F2 on white. An SVG used as a
+   background image cannot see the page's theme, so dark mode loads a copy
+   drawn in a colour just off the dark paper. */
+@utility bg-smiley {
+  background-image: url('/_assets/img/smiley.svg');
+
+  @variant dark {
+    background-image: url('/_assets/img/smiley-dark.svg');
+  }
+}
+
+@utility bg-desk {
+  background-image: url('/_assets/img/desk.svg');
+
+  @variant dark {
+    background-image: url('/_assets/img/desk-dark.svg');
+  }
 }

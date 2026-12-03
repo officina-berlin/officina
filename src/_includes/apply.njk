@@ -33,17 +33,17 @@ layout: layout.njk
 {#- No minimum term, only a notice period: this is a rough idea for planning
     the desks, not a commitment. -#}
 {%- set termValues = ["1–2 months", "3–6 months", "Longer", "Not sure yet"] -%}
-{%- set inputClass = "w-full border border-black rounded-xl bg-white px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-custom" -%}
+{%- set inputClass = "w-full border border-ink rounded-xl bg-paper px-3 py-2 focus:outline-2 focus:outline-offset-2 focus:outline-blue-custom" -%}
 
 {%- macro fieldLabel(text, required, markOptional=true) -%}
-<span class="font-bold">{{ text }}{% if not required and markOptional %} <span class="font-normal text-gray-600">({{ ui.optional }})</span>{% endif %}</span>
+<span class="font-bold">{{ text }}{% if not required and markOptional %} <span class="font-normal text-gray-600 dark:text-gray-400">({{ ui.optional }})</span>{% endif %}</span>
 {%- endmacro -%}
 
 {%- macro textField(name, label, type="text", required=false, autocomplete="", hint="", markOptional=true) -%}
 <label class="flex flex-col gap-1">
   {{ fieldLabel(label, required, markOptional) }}
   {%- if hint %}
-  <span class="text-sm text-gray-600">{{ hint }}</span>
+  <span class="text-sm text-gray-600 dark:text-gray-400">{{ hint }}</span>
   {%- endif %}
   {%- if type == "textarea" %}
   <textarea name="{{ name }}" rows="4" class="{{ inputClass }}"{% if required %} required{% endif %}></textarea>
@@ -86,10 +86,10 @@ layout: layout.njk
         <legend class="font-bold mb-1">{{ l.desk or "Which desk?" }}</legend>
         {%- for option in deskOptions %}
         <label class="flex items-center gap-2 cursor-pointer">
-          <input type="radio" name="desk" value="{{ option.value }}" required class="size-4 shrink-0 accent-black" />
+          <input type="radio" name="desk" value="{{ option.value }}" required class="size-4 shrink-0 accent-ink" />
           <span>
             {{- option.title or ui.formValues[option.value] or option.value -}}
-            {%- if option.price %} <span class="text-gray-600">– {{ option.price | replace(r/<[^>]+>/g, " ") | striptags }}</span>{% endif -%}
+            {%- if option.price %} <span class="text-gray-600 dark:text-gray-400">– {{ option.price | replace(r/<[^>]+>/g, " ") | striptags }}</span>{% endif -%}
           </span>
         </label>
         {%- endfor %}
@@ -105,7 +105,7 @@ layout: layout.njk
         <div class="flex flex-wrap gap-x-6 gap-y-2">
           {%- for value in termValues %}
           <label class="flex items-center gap-2 cursor-pointer">
-            <input type="radio" name="term" value="{{ value }}" required class="size-4 shrink-0 accent-black" />
+            <input type="radio" name="term" value="{{ value }}" required class="size-4 shrink-0 accent-ink" />
             <span>{{ ui.formValues[value] or value }}</span>
           </label>
           {%- endfor %}
@@ -116,7 +116,7 @@ layout: layout.njk
           and whoever does can give it at onboarding. #}
       <fieldset class="flex flex-col gap-2">
         <legend class="mb-1">{{ fieldLabel(l.address or "Address for the invoices", false) }}</legend>
-        <p class="text-sm text-gray-600 -mt-1">{{ l.address_hint or "We only need it if you take a desk." }}</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 -mt-1">{{ l.address_hint or "We only need it if you take a desk." }}</p>
         <div class="grid gap-6 sm:grid-cols-[2fr_1fr]">
           {{ textField("street", l.street or "Street and number", autocomplete="street-address", markOptional=false) }}
           {{ textField("postal_code", l.postal_code or "Postal code", autocomplete="postal-code", markOptional=false) }}
@@ -132,7 +132,7 @@ layout: layout.njk
       <button
         type="submit"
         data-apply-submit
-        class="cursor-pointer self-start inline-block border border-black rounded-xl bg-black text-white px-4 py-2 transition-colors duration-150 hover:bg-white hover:text-black disabled:opacity-50"
+        class="cursor-pointer self-start inline-block border border-ink rounded-xl bg-ink text-paper px-4 py-2 transition-colors duration-150 hover:bg-paper hover:text-ink disabled:opacity-50"
       >{{ l.submit or "Send" }}</button>
     </form>
   </div>

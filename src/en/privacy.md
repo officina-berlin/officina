@@ -30,6 +30,12 @@ The legal basis is our legitimate interest in a secure and reliable website (Art
 
 All fonts are served from our own server. The site makes no connection to Google Fonts or any other font service.
 
+## Colour theme
+
+If you choose "Light" or "Dark" at the bottom of the page, your browser remembers that choice in its local storage, so the next page opens in the same colours. The setting stays on your device and is never sent to us or anyone else. Choosing "Auto" deletes it, and the site follows your device's setting again.
+
+The legal basis is § 25(2) no. 2 TDDDG: storing the choice is strictly necessary to provide the setting you asked for.
+
 ## Analytics with PostHog
 
 We use PostHog (PostHog Inc., USA) to understand how the website is used. The data is processed on servers in the EU (Frankfurt am Main, Germany).

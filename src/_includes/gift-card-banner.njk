@@ -1,0 +1,26 @@
+{#- Temporary: the Christmas 2026 gift card sale. The settings (payment link,
+    last day) and how to remove it are in src/_data/giftCardSale.js. It sits
+    above the header, outside <main>, so it stays while the boosted nav links
+    swap the page. Pink `kobi` with black text, like the cookie banner: it
+    stays light in both themes. -#}
+{%- if giftCardSale.active %}
+{%- set promo = giftCardSale.text[page.lang] or giftCardSale.text.en %}
+<aside id="gift-card-banner" aria-label="{{ promo.label }}" class="bg-kobi text-black border-b border-black">
+  <div class="max-w-(--breakpoint-xl) mx-auto px-4 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-sm">
+    <p>
+      <span aria-hidden="true">🎁</span>
+      {{ promo.gift }}<span class="max-sm:hidden"> {{ promo.where }}</span>: {{ promo.price }} {{ flexDeskPrice }} €.
+      <a href="/{{ page.lang }}/gift-card-terms" class="underline underline-offset-4 whitespace-nowrap">{{ promo.terms }}</a>
+    </p>
+    <a
+      href="{{ giftCardSale.url }}"
+      class="shrink-0 font-hany font-bold text-smc border border-black rounded-xl bg-black text-white px-3 py-1 transition-colors duration-150 hover:bg-white hover:text-black"
+    >{{ promo.cta }} →</a>
+  </div>
+</aside>
+{#- Pages built before the last day still carry the banner: remove it from
+    them before the first paint. -#}
+<script>
+  if (Date.now() > {{ giftCardSale.endsAt }}) document.getElementById('gift-card-banner').remove();
+</script>
+{%- endif %}

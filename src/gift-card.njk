@@ -363,6 +363,13 @@ eleventyExcludeFromCollections: true
         margin: 0;
       }
 
+      /* Same size as the facts below: it must stay readable on paper. */
+      .back__text .back__terms {
+        margin-top: calc(8 * var(--u));
+        font-size: calc(30 * var(--u));
+        font-variation-settings: 'wdth' 220;
+      }
+
       .back__facts {
         margin-top: auto;
         display: flex;
@@ -518,7 +525,7 @@ eleventyExcludeFromCollections: true
               <li>Print this page on A4 at 100 %, not “fit to page”. If the colours are missing, turn on “Background graphics”.</li>
               <li>Cut along the corner marks. Fold along the middle, with the colours outside.</li>
             </ol>
-            <p>To redeem the card, send the code to <a href="mailto:join@officina.berlin">join@officina.berlin</a>.</p>
+            <p>To redeem the card, send the code to <a href="mailto:join@officina.berlin">join@officina.berlin</a>. The card is for a new member: read the <a href="/en/gift-card-terms">gift card terms</a>.</p>
           </div>
           <div lang="de">
             <ol>
@@ -526,7 +533,7 @@ eleventyExcludeFromCollections: true
               <li>Drucke diese Seite auf A4 in Originalgröße (100 %), nicht „An Seite anpassen“. Fehlen die Farben, aktiviere „Hintergrundgrafiken“.</li>
               <li>Schneide entlang der Eckmarken aus. Falte in der Mitte, Farben nach außen.</li>
             </ol>
-            <p>Zum Einlösen den Code an <a href="mailto:join@officina.berlin">join@officina.berlin</a> schicken.</p>
+            <p>Zum Einlösen den Code an <a href="mailto:join@officina.berlin">join@officina.berlin</a> schicken. Der Gutschein ist für neue Mitglieder: siehe <a href="/de/gift-card-terms">Gutschein-Bedingungen</a>.</p>
           </div>
         </div>
 
@@ -574,8 +581,11 @@ eleventyExcludeFromCollections: true
                 </label>
               </div>
               <div class="back__text">
-                <p lang="de">Gutschein für einen Monat Flex Desk bei Officina, dem von Mitgliedern betriebenen Coworking im Graefekiez.</p>
-                <p class="accent">Good for one month of flex desk at Officina, the member-run coworking space in Graefekiez.</p>
+                <p lang="de">Gutschein für einen Monat Flex Desk bei Officina, dem von Mitgliedern betriebenen Coworking im Graefekiez. Für neue Mitglieder.</p>
+                <p class="accent">Good for one month of flex desk at Officina, the member-run coworking space in Graefekiez. For new members.</p>
+                {#- /gift-card-terms is a redirect in netlify.toml, to the German or
+                    English page by browser language. -#}
+                <p class="back__terms"><span lang="de">Bedingungen</span> / terms: officina.berlin/gift-card-terms</p>
               </div>
               <div class="back__facts nowrap">
                 <div>

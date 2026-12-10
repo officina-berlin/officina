@@ -188,6 +188,17 @@ collections:
         name: 'privacy_en'
         file: 'src/en/privacy.md'
         fields: *privacy_fields
+      # Linked from Stripe, the gift card email, the printed card and the invoice.
+      # The n8n workflow emails a plain-text copy of the German version: change
+      # it there too (settings at the top of the "Prepare Sale" node).
+      - label: 'Gift card terms (German – the binding version)'
+        name: 'gift_card_terms_de'
+        file: 'src/de/gift-card-terms.md'
+        fields: *privacy_fields
+      - label: 'Gift card terms (English translation)'
+        name: 'gift_card_terms_en'
+        file: 'src/en/gift-card-terms.md'
+        fields: *privacy_fields
   - name: 'artist' # Used in routes, e.g., /admin/collections/blog
     label: 'Residents (archive)' # Used in the UI
     folder: 'src/en/artists' # The path to the folder where the documents are stored

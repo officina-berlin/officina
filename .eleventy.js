@@ -2,6 +2,7 @@ const { DateTime } = require('luxon');
 const { execFileSync } = require('child_process');
 const Image = require('@11ty/eleventy-img');
 const { EleventyI18nPlugin } = require('@11ty/eleventy');
+const features = require('./src/_data/features');
 
 // Repo-relative path -> date (YYYY-MM-DD) of the last commit touching it.
 // One `git log` walk for the whole tree, memoised for the build.
@@ -71,6 +72,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.on('eleventy.before', () => {
     commitDates = undefined;
   });
+
+  // The darkroom & workshop room page is not built at all while its flag is
+  // off: no URL to stumble on, nothing in the sitemap, no hreflang pair.
+  if (!features.spaces) {
+    eleventyConfig.ignores.add('src/*/spaces.md');
+  }
 
   eleventyConfig.addPassthroughCopy('src/admin');
   eleventyConfig.addPassthroughCopy('src/_assets');

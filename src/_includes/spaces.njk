@@ -1,0 +1,56 @@
+---
+layout: layout.njk
+---
+{#- The darkroom & workshop room page, /en/spaces/ and /de/spaces/. Only built
+    while `features.spaces` is on (see .eleventy.js). One block per entry in
+    `rooms`, alternating sides; a room without a photo shows its equipment
+    list in the photo's place. No prices yet: an empty `price` shows
+    `price_on_request`, and every button is an email. -#}
+{%- set mailto = "mailto:hello@officina.berlin?subject=" -%}
+{%- set buttonClass = "inline-block border border-ink rounded-xl px-3 py-1 transition-colors duration-150 hover:bg-ink hover:text-paper" -%}
+<div class="flex flex-col gap-20 md:gap-32 pb-20 bg-smiley bg-left-top bg-no-repeat bg-size-[535px]">
+  {%- set heroText = content -%}
+  {%- set heroAlt = image_alt or "" -%}
+  {%- set heroCta = contact_cta or "Write to us" -%}
+  {%- set heroCtaHref = mailto + ((mail_subject or "Darkroom / workshop room at Officina") | urlencode) -%}
+  {% include 'page-hero.njk' %}
+
+  {%- for room in rooms or [] %}
+  {%- set flip = loop.index0 % 2 == 1 %}
+  <section
+    id="{{ room.id or ('room-' ~ loop.index) }}"
+    class="max-w-(--breakpoint-lg) w-full mx-auto px-4 scroll-mt-8 grid gap-12 md:grid-cols-2 md:items-start"
+  >
+    <div class="flex flex-col gap-4 {{ 'md:order-2' if flip }}">
+      <h2 class="font-bold font-hany text-3xl md:text-5xl leading-tight text-ink">
+        {{ room.title }}
+      </h2>
+      <p class="font-bold">{{ (room.price or price_on_request or "Price on request") | safe }}</p>
+      <div class="space-y-3">{{ room.content | safe }}</div>
+      <div>
+        <a
+          href="{{ mailto }}{{ (room.mail_subject or mail_subject or room.title) | urlencode }}"
+          class="{{ buttonClass }}"
+        >{{ room.cta or contact_cta or "Write to us" }}</a>
+      </div>
+    </div>
+    <div class="flex flex-col gap-10">
+      {%- if room.image %}
+      <div class="border-2 border-ink rounded-xl overflow-hidden {{ 'rotate-3' if flip else '-rotate-3' }}">
+        {% image room.image, room.image_alt or "", 600, "w-full h-auto" %}
+      </div>
+      {%- endif %}
+      {%- if room.equipment and room.equipment | length %}
+      <div class="border-2 border-ink rounded-xl p-6">
+        <h3 class="font-hany text-2xl mb-3">{{ equipment_title or "What's there" }}</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm md:text-base">
+          {%- for item in room.equipment %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endfor %}
+</div>

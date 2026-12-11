@@ -9,7 +9,7 @@ meta_description: >-
 sitemapIgnore: true
 ---
 
-This policy explains which personal data we process when you visit officina.berlin or contact us, and what your rights are. It is a translation; the <a href="/de/privacy">German version</a> is the binding one.
+This policy explains which personal data we process when you visit officina.berlin, buy a gift card or contact us, and what your rights are. It is a translation; the <a href="/de/privacy">German version</a> is the binding one.
 
 ## Controller
 
@@ -79,6 +79,18 @@ Netlify receives the form (see "Hosting") and stores the application for us. Net
 
 Netlify, DigitalOcean, Atlassian and Slack process the data for us as our processors. Where data is processed outside the EU, the transfer relies on the EU-US Data Privacy Framework or on the European Commission's standard contractual clauses. If your application does not lead to a membership, we delete your data once we no longer need it to offer you a desk.
 
+## Buying a gift card
+
+We sell our gift cards through a payment page of Stripe (Stripe Payments Europe, Ltd., Ireland). Stripe receives data only when you open the link to buy, and it can set cookies on its page. There you enter your name, your email address and your payment details, depending on the payment method also your billing address, and – if you like – a company and the name of the person you give the card to. Only Stripe sees your card or account details, not us.
+
+We use this data to sell and send you the gift card, to issue the invoice and to redeem the card later (Art. 6(1)(b) GDPR). Without a name, an email address and a payment, we cannot sell you a gift card. We get the name of the person who receives the card from you; we print it on the card and use it to recognise the person when they redeem it (legitimate interest, Art. 6(1)(f) GDPR).
+
+After the payment, Stripe reports the sale to our automation (n8n, see above). n8n creates the invoice in Lexware Office (Haufe-Lexware GmbH & Co. KG, Freiburg, Germany), creates a Trello card with the gift card code, the recipient's name and your details, announces the sale in our internal Slack channel and emails you the code and the invoice. The link in that email opens the printable card on officina.berlin: the page reads the code and the names from the link, stores nothing and has no analytics. Netlify processes the request like any other (see "Hosting").
+
+Stripe processes payment data partly as a controller in its own right, for example to prevent fraud and to meet legal obligations; the <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe privacy policy</a> applies to that. Lexware, Atlassian, Slack and DigitalOcean process the data for us as our processors. Where data is processed outside the EU, the transfer relies on the EU-US Data Privacy Framework or on the European Commission's standard contractual clauses.
+
+We keep invoices and payment records for as long as tax and commercial law require, usually 8 to 10 years (Art. 6(1)(c) GDPR). We delete the other data once the gift card has been redeemed or has expired and no more claims can arise from it. When someone redeems a gift card, we handle their data like an application for a desk (see above).
+
 ## Contact by email
 
 When you write to us, we process your email address and your message to reply (Art. 6(1)(b) or (f) GDPR). We delete the message once it is dealt with, unless a legal retention period applies.
@@ -97,4 +109,4 @@ You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (A
 
 You can also complain to a data protection authority. The authority responsible for us is the Berlin Commissioner for Data Protection and Freedom of Information (Berliner Beauftragte für Datenschutz und Informationsfreiheit), Alt-Moabit 59–61, 10555 Berlin.
 
-Last updated: November 2026
+Last updated: December 2026

@@ -42,7 +42,7 @@ about_cta: Mehr über uns
 join_title: Mach mit
 trial_title: Probetag buchen
 trial_cta: Kostenlosen Probetag buchen
-apply_here: Platz anfragen
+apply_here: Arbeitsplatz anfragen
 room_apply: Zimmer anfragen
 spaces_teaser: >-
   Außerdem im Keller: eine Schwarzweiß-Dunkelkammer und ein Workshopraum für

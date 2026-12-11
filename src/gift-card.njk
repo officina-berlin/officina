@@ -1,0 +1,693 @@
+---
+permalink: /gift-card/index.html
+eleventyExcludeFromCollections: true
+---
+{#- The printable gift card ("1 month of flex desk", Christmas 2026).
+
+    The n8n workflow "On Gift Card Sold → Lexware invoice + Trello card" emails
+    each buyer a link to this page with the card's data in the query string:
+
+      /gift-card/?code=GIFT-K7P2Q&to=Anna&from=Marie&until=09.06.2027
+
+    `until` is the purchase date plus 6 months, computed by the workflow.
+
+    The browser fills the card in, so no code or name ever reaches the build or
+    the repo. `to` and `from` are editable inputs: the buyer can change them or
+    clear them and write by hand. The code is what the collective checks when
+    someone comes in: it is on the person's card in the Trello list
+    "🎁 Gift cards".
+
+    This is a standalone document, not layout.njk: no header, footer, htmx or
+    PostHog. PostHog records the full URL of every page view, and this URL
+    carries the recipient's name. Keep it that way, or the privacy policy needs
+    a new paragraph.
+
+    Design: the canvas "Officina — Carte cadeau Noël" (A6 landscape, drawn at
+    1480 × 1050 px). Every size below is that canvas's pixel value times
+    `--u` (1/1480 of the card's width), so the card scales on screen and prints
+    at exactly 148 × 105 mm. Print layout: one A4 sheet, back on top (turned
+    180°) and front below, so the card reads the right way up when it is cut
+    out, folded along the middle and turned over sideways. -#}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Officina gift card · Gutschein</title>
+    <link rel="icon" type="image/png" href="/_assets/img/favicon/32px.png" sizes="32x32" />
+    <link rel="preload" href="/_assets/fonts/Hany-variable.ttf" as="font" type="font/ttf" crossorigin />
+    <style>
+      /* The variable Hany (width axis 100–1000). The rest of the site uses the
+         static Hany-m.otf (width 350); the card was drawn at widths 200–300. */
+      @font-face {
+        font-family: 'Hany Variable';
+        src: url('/_assets/fonts/Hany-variable.ttf') format('truetype');
+        font-display: block;
+      }
+
+      @font-face {
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url('/_assets/fonts/Inter-latin.woff2') format('woff2');
+      }
+
+      :root {
+        --cobalt: #2438c8;
+        --pink: #ffc2da;
+        --stone: #e4e1da;
+        --ink: #141414;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f4f2ee;
+        color: var(--ink);
+        font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 4rem;
+      }
+
+      .hany {
+        font-family: 'Hany Variable', Inter, sans-serif;
+        font-weight: normal;
+      }
+
+      .wordmark {
+        font-size: 2rem;
+        line-height: 1;
+        text-decoration: none;
+        font-variation-settings: 'wdth' 255;
+      }
+
+      h1 {
+        margin: 2.5rem 0 0.25rem;
+        font-size: clamp(2.5rem, 9vw, 4rem);
+        line-height: 0.85;
+        font-variation-settings: 'wdth' 240;
+      }
+
+      .subtitle {
+        margin: 0 0 1.5rem;
+        font-size: clamp(1.5rem, 5vw, 2.2rem);
+        line-height: 0.9;
+        color: var(--cobalt);
+        font-variation-settings: 'wdth' 240;
+      }
+
+      .howto {
+        display: grid;
+        gap: 1rem 2rem;
+      }
+
+      @media (min-width: 640px) {
+        .howto {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .howto ol {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      .howto p {
+        margin: 0.5rem 0 0;
+      }
+
+      .howto [lang='de'] {
+        color: #555;
+      }
+
+      .actions {
+        margin: 1.5rem 0 2rem;
+      }
+
+      .print-button {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--ink);
+        border-radius: 0.75rem;
+        padding: 0.4rem 1.1rem;
+        cursor: pointer;
+      }
+
+      .print-button:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .warning {
+        margin: 0 0 1.5rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        background: #fff1b8;
+      }
+
+      .warning p {
+        margin: 0;
+      }
+
+      .sheet {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .footer {
+        margin-top: 3rem;
+        font-size: 0.875rem;
+        color: #555;
+      }
+
+      /* The card */
+
+      .card {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1480 / 1050;
+        container-type: inline-size;
+        overflow: hidden;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 10px 30px rgb(0 0 0 / 0.1);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .face {
+        --u: calc(100cqw / 1480);
+        position: absolute;
+        inset: 0;
+        padding: calc(72 * var(--u));
+        font-family: 'Hany Variable', sans-serif;
+        font-weight: normal;
+        overflow: hidden;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      /* Front: cobalt, white and pink */
+
+      .front {
+        display: flex;
+        flex-direction: column;
+        background: var(--cobalt);
+        color: #fff;
+      }
+
+      .front .second {
+        color: var(--pink);
+      }
+
+      .front__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: calc(40 * var(--u));
+      }
+
+      .front__brand {
+        font-size: calc(130 * var(--u));
+        line-height: 0.8;
+        font-variation-settings: 'wdth' 255;
+      }
+
+      .front__kind {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        font-size: calc(52 * var(--u));
+        line-height: 0.9;
+        font-variation-settings: 'wdth' 240;
+      }
+
+      .front__main {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .front__big {
+        font-size: calc(220 * var(--u));
+        line-height: 0.8;
+      }
+
+      .front__sub {
+        margin-top: calc(24 * var(--u));
+        font-size: calc(80 * var(--u));
+        line-height: 0.8;
+        font-variation-settings: 'wdth' 240;
+      }
+
+      .front__foot {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: calc(40 * var(--u));
+      }
+
+      .front__where {
+        display: flex;
+        flex-direction: column;
+        gap: calc(10 * var(--u));
+        font-size: calc(44 * var(--u));
+        line-height: 1;
+        font-variation-settings: 'wdth' 300;
+      }
+
+      .front__desk {
+        display: block;
+        flex: none;
+        width: calc(240 * var(--u));
+        height: calc(204 * var(--u));
+        color: var(--pink);
+      }
+
+      /* Back: stone, ink and cobalt */
+
+      .back {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) calc(300 * var(--u));
+        column-gap: calc(72 * var(--u));
+        background: var(--stone);
+        color: var(--ink);
+      }
+
+      .back .accent {
+        color: var(--cobalt);
+      }
+
+      .back__left {
+        display: flex;
+        flex-direction: column;
+        gap: calc(40 * var(--u));
+        min-width: 0;
+      }
+
+      .back__lines {
+        display: flex;
+        flex-direction: column;
+        gap: calc(36 * var(--u));
+      }
+
+      .line {
+        display: flex;
+        align-items: flex-end;
+        gap: calc(24 * var(--u));
+        border-bottom: calc(4 * var(--u)) solid var(--ink);
+        padding-bottom: calc(12 * var(--u));
+      }
+
+      .line__label {
+        font-size: calc(56 * var(--u));
+        line-height: 0.85;
+        font-variation-settings: 'wdth' 240;
+      }
+
+      .line__value {
+        --size: 56;
+        flex: 1;
+        min-width: 0;
+        height: calc(56 * var(--u));
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        outline: none;
+        background: transparent;
+        color: var(--ink);
+        -webkit-appearance: none;
+        appearance: none;
+        font-family: inherit;
+        font-size: calc(var(--size) * var(--u));
+        line-height: 1;
+        font-variation-settings: 'wdth' 240;
+      }
+
+      .line__value:focus-visible {
+        background: rgb(36 56 200 / 0.08);
+      }
+
+      .back__text {
+        display: flex;
+        flex-direction: column;
+        gap: calc(16 * var(--u));
+        font-size: calc(34 * var(--u));
+        line-height: 1.2;
+        font-variation-settings: 'wdth' 200;
+      }
+
+      .back__text p {
+        margin: 0;
+      }
+
+      /* Same size as the facts below: it must stay readable on paper. */
+      .back__text .back__terms {
+        margin-top: calc(8 * var(--u));
+        font-size: calc(30 * var(--u));
+        font-variation-settings: 'wdth' 220;
+      }
+
+      .back__facts {
+        margin-top: auto;
+        display: flex;
+        align-items: flex-end;
+        gap: calc(56 * var(--u));
+        font-size: calc(30 * var(--u));
+        line-height: 1.2;
+        font-variation-settings: 'wdth' 220;
+      }
+
+      .back__facts > div {
+        display: flex;
+        flex-direction: column;
+        gap: calc(6 * var(--u));
+      }
+
+      .back__code {
+        font-size: calc(40 * var(--u));
+        line-height: 1;
+        font-variation-settings: 'wdth' 240;
+      }
+
+      .back__right {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .back__brand {
+        font-size: calc(80 * var(--u));
+        line-height: 0.8;
+        font-variation-settings: 'wdth' 200;
+      }
+
+      .back__qr {
+        width: calc(300 * var(--u));
+        height: calc(300 * var(--u));
+        padding: calc(30 * var(--u));
+        border-radius: calc(16 * var(--u));
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .back__qr svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Crop and fold marks, only on paper */
+
+      .marks {
+        display: none;
+      }
+
+      .mark {
+        position: absolute;
+        border-color: #000;
+        border-style: solid;
+        border-width: 0;
+      }
+
+      .mark--h {
+        width: 6mm;
+        height: 0;
+        border-top-width: 0.2mm;
+      }
+
+      .mark--v {
+        width: 0;
+        height: 6mm;
+        border-left-width: 0.2mm;
+      }
+
+      .mark--fold {
+        border-top-style: dashed;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          background: #fff;
+        }
+
+        .screen-only {
+          display: none !important;
+        }
+
+        .page {
+          max-width: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        /* An A5 block in the middle of the A4 sheet: 31 mm left and right,
+           43.5 mm above and below. */
+        .sheet {
+          width: 148mm;
+          height: 210mm;
+          margin: 43.5mm auto 0;
+          gap: 0;
+        }
+
+        .card {
+          width: 148mm;
+          height: 105mm;
+          aspect-ratio: auto;
+          border-radius: 0;
+          box-shadow: none;
+          break-inside: avoid;
+        }
+
+        .card--back {
+          order: -1;
+          transform: rotate(180deg);
+        }
+
+        .marks {
+          display: block;
+        }
+
+        .line__value:focus-visible {
+          background: transparent;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="screen-only">
+        <a class="wordmark hany" href="/">OFFICINA</a>
+      </header>
+
+      <div class="screen-only">
+        <h1 class="hany">Your gift card</h1>
+        <p class="subtitle hany" lang="de">Dein Gutschein</p>
+
+        <div class="warning" id="gc-no-code" hidden>
+          <p>This link has no gift card code. Open the link in your email again, or write to <a href="mailto:join@officina.berlin">join@officina.berlin</a>.</p>
+          <p lang="de">Dieser Link enthält keinen Gutscheincode. Öffne den Link aus deiner E-Mail noch einmal oder schreib an <a href="mailto:join@officina.berlin">join@officina.berlin</a>.</p>
+        </div>
+
+        <div class="howto">
+          <div>
+            <ol>
+              <li>Check the names on the card. You can type over them, or clear them and write by hand.</li>
+              <li>Print this page on A4 at 100 %, not “fit to page”. If the colours are missing, turn on “Background graphics”.</li>
+              <li>Cut along the corner marks. Fold along the middle, with the colours outside.</li>
+            </ol>
+            <p>To redeem the card, send the code to <a href="mailto:join@officina.berlin">join@officina.berlin</a>. The card is for a new member: read the <a href="/en/gift-card-terms">gift card terms</a>.</p>
+          </div>
+          <div lang="de">
+            <ol>
+              <li>Prüfe die Namen auf der Karte. Du kannst sie überschreiben oder löschen und von Hand schreiben.</li>
+              <li>Drucke diese Seite auf A4 in Originalgröße (100 %), nicht „An Seite anpassen“. Fehlen die Farben, aktiviere „Hintergrundgrafiken“.</li>
+              <li>Schneide entlang der Eckmarken aus. Falte in der Mitte, Farben nach außen.</li>
+            </ol>
+            <p>Zum Einlösen den Code an <a href="mailto:join@officina.berlin">join@officina.berlin</a> schicken. Der Gutschein ist für neue Mitglieder: siehe <a href="/de/gift-card-terms">Gutschein-Bedingungen</a>.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="print-button" type="button" id="gc-print">Print · <span lang="de">Drucken</span></button>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <section class="card card--front" aria-label="Front of the gift card">
+          <div class="face front">
+            <div class="front__head">
+              <div class="front__brand nowrap">OFFICINA</div>
+              <div class="front__kind second nowrap">
+                <span lang="de">GUTSCHEIN</span>
+                <span>GIFT CARD</span>
+              </div>
+            </div>
+            <div class="front__main">
+              <div class="front__big nowrap" lang="de" style="font-variation-settings: 'wdth' 300">1 MONAT</div>
+              <div class="front__big nowrap" style="font-variation-settings: 'wdth' 250">FLEX DESK</div>
+              <div class="front__sub second nowrap">ONE MONTH · FLEX DESK</div>
+            </div>
+            <div class="front__foot">
+              <div class="front__where nowrap">
+                <span class="second">Graefekiez · Kreuzberg</span>
+                <span>officina.berlin</span>
+              </div>
+              <svg class="front__desk" viewBox="0 0 837 712" aria-hidden="true"><path fill="currentColor" d="M799 175C804 169 804 161 799 156C795 150 786 147 779 153C778 153 777 154 777 154C716 157 656 152 596 144C596 132 596 121 597 110C598 90 599 67 609 49C620 24 639 23 668 47C670 51 672 55 673 60C671 63 670 68 671 71C654 83 640 100 642 121C643 126 646 131 651 133C674 140 713 142 738 139C748 138 760 136 763 124C771 94 727 69 699 58C684 19 648-20 606 13C572 39 567 91 569 140C516 132 463 122 410 114C355 105 299 97 243 91C204 86 193 91 172 123C149 156 119 184 95 216C68 253 43 290 6 317C1 320 0 325 1 329C0 330 0 332 0 333C-1 428 6 523 17 617C19 633 44 633 42 617C31 526 25 434 25 342C69 343 113 344 156 345C166 345 176 345 186 344C187 399 192 453 192 508C191 541 193 575 198 608C200 623 225 617 222 601C217 565 217 529 217 493C217 443 212 393 211 343C237 341 262 339 287 338C331 338 374 339 418 342C420 371 422 400 423 429C423 430 423 431 423 433C424 459 425 484 425 510C424 510 422 511 421 511C390 528 363 570 340 596C334 602 335 611 342 615C345 617 348 619 351 621C349 643 345 664 338 685C333 700 357 707 362 692C368 674 372 656 374 637C382 641 390 644 399 642C399 661 400 680 400 699C401 715 426 715 426 699C425 677 424 654 423 631C431 627 438 623 445 619C449 646 453 673 457 700C460 715 484 709 482 693C477 664 473 635 468 606C486 596 504 586 523 578C527 607 531 637 534 666C529 670 527 678 534 683C536 685 538 686 540 688C547 694 563 691 561 679C556 642 552 605 547 568C560 563 556 543 544 543C544 541 543 539 543 536C548 535 551 530 551 525C551 495 551 466 552 437C555 432 555 426 552 421C553 400 553 378 554 356C572 359 590 361 608 364C609 468 616 571 631 673C631 673 631 673 631 673C631 675 631 676 631 677C633 691 656 687 656 673C656 666 656 659 656 652C656 647 654 644 652 642C640 547 633 451 633 355C633 355 633 354 633 353C664 322 693 289 720 255C739 232 755 209 775 189C792 320 801 453 811 585C813 601 838 601 837 585C826 448 816 311 799 175L799 175ZM726 103C741 112 742 116 730 113C721 118 689 115 670 111C675 98 684 90 697 86C698 86 698 85 699 85C703 86 707 88 710 90C716 94 721 99 726 103H726ZM526 512C501 512 476 512 451 512C450 489 450 467 449 445C459 445 468 444 479 444C495 444 511 443 527 442C526 466 526 489 526 512ZM447 586C433 594 417 609 402 614C388 619 403 619 387 615C384 614 380 612 377 609C377 604 374 600 370 599C387 578 406 551 427 537C428 537 429 537 430 537C431 537 431 537 431 537C460 537 489 537 518 537C519 542 519 547 520 552C495 562 471 573 447 586H447ZM527 417C516 418 506 418 495 418C482 419 462 423 448 420C447 394 445 369 444 344C472 346 500 349 529 353C528 374 528 396 527 417ZM440 295C470 292 500 292 531 293C530 304 530 316 530 328C500 324 471 321 442 319C441 311 440 303 440 295L440 295ZM703 237C674 273 643 307 611 339C611 339 611 339 611 339C592 336 573 334 555 331C555 314 556 297 557 280C557 273 550 268 544 268C505 266 465 267 426 270C420 271 413 276 414 283C415 294 415 306 416 317C379 315 341 313 303 313C259 313 216 319 172 320C129 320 86 319 43 318C65 297 84 274 102 249C129 212 162 180 189 143C189 142 190 141 191 140C194 135 203 125 209 120C222 110 212 115 228 114C256 112 290 121 318 125C373 133 427 142 481 151C511 157 541 161 571 166C572 182 574 197 575 211C565 208 554 205 544 202C528 197 522 222 537 226C566 235 596 242 626 248C642 251 649 226 633 223C622 222 611 219 601 217C600 201 598 185 597 169C648 176 698 180 749 180C733 198 718 218 703 237L703 237Z"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card--back" aria-label="Back of the gift card">
+          <div class="face back">
+            <div class="back__left">
+              <div class="back__lines">
+                <label class="line">
+                  <span class="line__label accent nowrap"><span lang="de">FÜR</span> / FOR</span>
+                  <input class="line__value" id="gc-to" type="text" maxlength="40" autocomplete="off" spellcheck="false" />
+                </label>
+                <label class="line">
+                  <span class="line__label accent nowrap"><span lang="de">VON</span> / FROM</span>
+                  <input class="line__value" id="gc-from" type="text" maxlength="40" autocomplete="off" spellcheck="false" />
+                </label>
+              </div>
+              <div class="back__text">
+                <p lang="de">Gutschein für einen Monat Flex Desk bei Officina, dem von Mitgliedern betriebenen Coworking im Graefekiez. Für neue Mitglieder.</p>
+                <p class="accent">Good for one month of flex desk at Officina, the member-run coworking space in Graefekiez. For new members.</p>
+                {#- /gift-card-terms is a redirect in netlify.toml, to the German or
+                    English page by browser language. -#}
+                <p class="back__terms"><span lang="de">Bedingungen</span> / terms: officina.berlin/gift-card-terms</p>
+              </div>
+              <div class="back__facts nowrap">
+                <div>
+                  <span class="accent">Nº</span>
+                  <span class="back__code" id="gc-code">____________</span>
+                </div>
+                <div>
+                  <span class="accent"><span lang="de">Gültig bis</span> / valid until</span>
+                  <span id="gc-until"></span>
+                </div>
+                <div>
+                  <span class="accent"><span lang="de">Einlösen</span> / redeem</span>
+                  <span>join@officina.berlin</span>
+                </div>
+              </div>
+            </div>
+            <div class="back__right">
+              <div class="back__brand nowrap">OFFICINA</div>
+              {#- The home page with UTM tags, so PostHog shows visits from the
+                  printed cards. Made with:
+                  qrencode -t SVG --svg-path --rle -m 0 -l M -o qr.svg \
+                    'https://www.officina.berlin/?utm_source=gift-card&utm_medium=qr&utm_campaign=christmas-2026'
+                  then copy its viewBox, transform and d here. -#}
+              <div class="back__qr">
+                <svg viewBox="0 0 41 41" role="img" aria-label="QR code to www.officina.berlin"><path stroke="currentColor" transform="translate(0,0.5)" d="M0,0h7M8,0h4M14,0h1M18,0h1M21,0h2M27,0h1M29,0h1M34,0h7M0,1h1M6,1h1M8,1h5M17,1h1M19,1h1M24,1h1M28,1h1M30,1h2M34,1h1M40,1h1M0,2h1M2,2h3M6,2h1M8,2h1M11,2h2M14,2h1M16,2h6M24,2h1M27,2h1M30,2h2M34,2h1M36,2h3M40,2h1M0,3h1M2,3h3M6,3h1M10,3h1M12,3h1M14,3h3M19,3h1M22,3h1M24,3h1M27,3h4M34,3h1M36,3h3M40,3h1M0,4h1M2,4h3M6,4h1M8,4h5M15,4h5M22,4h1M26,4h1M28,4h2M31,4h1M34,4h1M36,4h3M40,4h1M0,5h1M6,5h1M10,5h1M12,5h1M15,5h2M18,5h1M21,5h1M23,5h1M25,5h2M32,5h1M34,5h1M40,5h1M0,6h7M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M24,6h1M26,6h1M28,6h1M30,6h1M32,6h1M34,6h7M9,7h2M13,7h1M15,7h2M18,7h1M25,7h2M28,7h1M0,8h1M3,8h6M10,8h1M14,8h2M17,8h1M19,8h2M23,8h2M26,8h1M28,8h2M32,8h2M36,8h1M38,8h3M1,9h2M8,9h1M10,9h5M18,9h2M22,9h2M26,9h2M31,9h1M33,9h1M35,9h2M39,9h1M0,10h1M2,10h3M6,10h1M8,10h4M13,10h1M17,10h1M23,10h1M25,10h1M27,10h3M33,10h1M36,10h1M38,10h1M5,11h1M9,11h1M11,11h1M13,11h1M15,11h1M17,11h1M20,11h1M23,11h2M26,11h2M29,11h1M31,11h5M37,11h1M39,11h2M0,12h2M3,12h1M5,12h2M9,12h1M12,12h2M16,12h1M19,12h1M24,12h1M34,12h2M39,12h1M1,13h1M3,13h3M7,13h1M11,13h2M14,13h3M19,13h2M26,13h1M32,13h5M40,13h1M0,14h1M2,14h1M4,14h4M9,14h5M15,14h1M17,14h8M26,14h2M29,14h3M33,14h2M36,14h1M38,14h1M40,14h1M0,15h2M3,15h2M8,15h4M14,15h1M20,15h1M23,15h1M28,15h1M30,15h4M35,15h2M38,15h2M1,16h3M6,16h3M11,16h2M14,16h1M16,16h1M22,16h1M25,16h1M27,16h1M30,16h1M33,16h1M37,16h1M40,16h1M4,17h2M7,17h1M10,17h2M16,17h4M21,17h2M27,17h1M29,17h5M36,17h3M2,18h1M6,18h1M8,18h2M11,18h2M14,18h1M16,18h5M23,18h1M25,18h4M30,18h2M35,18h2M38,18h3M0,19h1M2,19h1M9,19h1M11,19h2M16,19h1M21,19h1M25,19h1M28,19h1M30,19h2M33,19h1M36,19h1M38,19h1M40,19h1M3,20h1M6,20h2M9,20h1M11,20h3M16,20h1M18,20h1M21,20h1M23,20h3M27,20h1M29,20h2M34,20h1M37,20h2M0,21h2M3,21h1M7,21h3M11,21h1M17,21h1M19,21h2M22,21h3M27,21h2M31,21h1M33,21h4M38,21h1M0,22h1M3,22h1M5,22h2M12,22h1M15,22h1M17,22h1M20,22h2M23,22h3M27,22h2M36,22h2M0,23h1M2,23h1M4,23h1M9,23h2M13,23h2M16,23h3M20,23h1M23,23h1M29,23h1M31,23h1M33,23h2M37,23h1M39,23h1M1,24h4M6,24h1M8,24h1M12,24h1M14,24h1M16,24h1M19,24h2M22,24h3M27,24h2M31,24h2M34,24h2M39,24h1M0,25h1M2,25h2M7,25h2M14,25h2M18,25h1M23,25h1M26,25h3M32,25h1M34,25h3M38,25h1M40,25h1M4,26h3M8,26h4M13,26h2M16,26h1M19,26h1M21,26h2M25,26h1M27,26h8M36,26h2M40,26h1M0,27h1M2,27h1M4,27h1M7,27h2M11,27h1M14,27h1M16,27h1M18,27h3M23,27h2M27,27h1M30,27h2M33,27h1M35,27h4M0,28h1M2,28h3M6,28h4M12,28h1M14,28h1M20,28h1M22,28h2M25,28h1M31,28h1M33,28h1M37,28h1M39,28h1M0,29h1M2,29h1M4,29h2M10,29h1M13,29h1M18,29h1M20,29h2M23,29h2M29,29h3M36,29h5M0,30h2M5,30h2M9,30h1M12,30h1M14,30h1M16,30h3M20,30h4M26,30h1M28,30h1M31,30h1M33,30h1M36,30h1M40,30h1M0,31h2M4,31h2M11,31h1M14,31h1M18,31h1M22,31h1M24,31h2M27,31h2M30,31h2M34,31h3M38,31h2M0,32h2M3,32h2M6,32h3M10,32h2M14,32h1M16,32h2M24,32h1M26,32h1M29,32h1M32,32h5M38,32h1M8,33h2M11,33h1M13,33h3M17,33h1M19,33h1M22,33h2M25,33h3M31,33h2M36,33h3M0,34h7M8,34h1M13,34h1M15,34h1M21,34h1M23,34h1M25,34h1M27,34h2M31,34h2M34,34h1M36,34h3M0,35h1M6,35h1M8,35h6M15,35h1M18,35h3M23,35h3M29,35h2M32,35h1M36,35h2M39,35h2M0,36h1M2,36h3M6,36h1M8,36h2M11,36h1M13,36h1M15,36h1M17,36h1M19,36h5M25,36h1M27,36h11M39,36h1M0,37h1M2,37h3M6,37h1M8,37h1M10,37h5M17,37h2M21,37h3M26,37h3M30,37h1M32,37h1M35,37h1M38,37h2M0,38h1M2,38h3M6,38h1M9,38h1M11,38h1M17,38h3M24,38h2M27,38h1M29,38h1M32,38h2M35,38h3M40,38h1M0,39h1M6,39h1M11,39h1M14,39h1M16,39h1M18,39h3M22,39h2M27,39h2M31,39h1M33,39h1M36,39h3M40,39h1M0,40h7M8,40h1M12,40h1M14,40h1M16,40h1M18,40h1M20,40h1M22,40h4M27,40h1M30,40h3M34,40h1M36,40h1"/></svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="marks" aria-hidden="true">
+          <span class="mark mark--h" style="left: -8mm; top: 0"></span>
+          <span class="mark mark--v" style="left: 0; top: -8mm"></span>
+          <span class="mark mark--h" style="right: -8mm; top: 0"></span>
+          <span class="mark mark--v" style="right: 0; top: -8mm"></span>
+          <span class="mark mark--h" style="left: -8mm; bottom: 0"></span>
+          <span class="mark mark--v" style="left: 0; bottom: -8mm"></span>
+          <span class="mark mark--h" style="right: -8mm; bottom: 0"></span>
+          <span class="mark mark--v" style="right: 0; bottom: -8mm"></span>
+          <span class="mark mark--h mark--fold" style="left: -8mm; top: 105mm"></span>
+          <span class="mark mark--h mark--fold" style="right: -8mm; top: 105mm"></span>
+        </div>
+      </div>
+
+      <p class="footer screen-only">
+        Officina Kreuzberg · Jahnstraße 13, 10967 Berlin · <a href="/">officina.berlin</a>
+      </p>
+    </div>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+
+        function clean(value, max) {
+          return (value || '').replace(/\s+/g, ' ').trim().slice(0, max);
+        }
+
+        // Codes come from the n8n workflow: GIFT- and five letters or digits.
+        // Anything else is a broken or edited link, so show blank lines.
+        var code = clean(params.get('code'), 24).toUpperCase();
+        if (!/^[A-Z0-9-]{4,24}$/.test(code)) {
+          code = '';
+          document.getElementById('gc-no-code').hidden = false;
+        }
+        if (code) {
+          document.getElementById('gc-code').textContent = code;
+        }
+
+        // The card is valid for 6 months from the purchase. Only the workflow
+        // knows that date, so without it the line stays blank for a pen.
+        var until = clean(params.get('until'), 10);
+        if (!/^\d{2}\.\d{2}\.\d{4}$/.test(until)) {
+          until = '__.__.____';
+        }
+        document.getElementById('gc-until').textContent = until;
+
+        // Long names get smaller, so they stay on the line.
+        function fit(input) {
+          var length = input.value.length;
+          input.style.setProperty('--size', length > 18 ? Math.max(32, Math.round((56 * 18) / length)) : 56);
+        }
+
+        [
+          ['gc-to', 'to'],
+          ['gc-from', 'from'],
+        ].forEach(function (pair) {
+          var input = document.getElementById(pair[0]);
+          input.value = clean(params.get(pair[1]), 40);
+          fit(input);
+          input.addEventListener('input', function () {
+            fit(input);
+          });
+        });
+
+        // Wait for Hany: printing with the fallback font breaks the layout.
+        document.getElementById('gc-print').addEventListener('click', function () {
+          var ready = document.fonts ? document.fonts.ready : Promise.resolve();
+          ready.then(function () {
+            window.print();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

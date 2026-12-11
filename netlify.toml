@@ -21,6 +21,19 @@
   from = "/"
   to = "/en/"
 
+# Short address of the gift card terms, printed on the card (src/gift-card.njk).
+# 302: the target depends on the browser language.
+[[redirects]]
+  from = "/gift-card-terms"
+  to = "/de/gift-card-terms"
+  status = 302
+  conditions = {Language = ["de"]}
+
+[[redirects]]
+  from = "/gift-card-terms"
+  to = "/en/gift-card-terms"
+  status = 302
+
 # /en/desks was a duplicate of the home page
 [[redirects]]
   from = "/en/desks"

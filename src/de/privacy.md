@@ -9,7 +9,7 @@ meta_description: >-
 sitemapIgnore: true
 ---
 
-Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wenn du officina.berlin besuchst oder uns kontaktierst, und welche Rechte du hast.
+Diese Erklärung beschreibt, welche personenbezogenen Daten wir verarbeiten, wenn du officina.berlin besuchst, einen Gutschein kaufst oder uns kontaktierst, und welche Rechte du hast.
 
 ## Verantwortlich
 
@@ -79,6 +79,18 @@ Das Formular nimmt Netlify entgegen (siehe „Hosting“) und speichert die Anfr
 
 Netlify, DigitalOcean, Atlassian und Slack verarbeiten die Daten für uns als Auftragsverarbeiter. Soweit Daten außerhalb der EU verarbeitet werden, stützt sich das auf das EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln der EU-Kommission. Wird aus deiner Anfrage keine Mitgliedschaft, löschen wir deine Angaben, sobald wir sie nicht mehr brauchen, um dir einen Platz anzubieten.
 
+## Gutschein kaufen
+
+Unsere Gutscheine verkaufen wir über eine Bezahlseite von Stripe (Stripe Payments Europe, Ltd., Irland). Stripe erhält erst Daten, wenn du den Link zum Kauf öffnest, und kann auf seiner Seite Cookies setzen. Dort gibst du deinen Namen, deine E-Mail-Adresse und deine Zahlungsdaten ein, je nach Zahlungsart auch deine Rechnungsadresse, und – wenn du magst – eine Firma und den Namen der Person, die du beschenkst. Deine Karten- oder Kontodaten sieht nur Stripe, nicht wir.
+
+Wir nutzen diese Angaben, um dir den Gutschein zu verkaufen und zu schicken, die Rechnung zu stellen und den Gutschein später einzulösen (Art. 6 Abs. 1 lit. b DSGVO). Ohne Name, E-Mail-Adresse und Zahlung können wir dir keinen Gutschein verkaufen. Den Namen der beschenkten Person bekommen wir von dir; wir schreiben ihn auf die Karte und erkennen die Person daran, wenn sie den Gutschein einlöst (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO).
+
+Nach der Zahlung meldet Stripe den Kauf an unsere Automatisierung (n8n, siehe oben). n8n erstellt die Rechnung in Lexware Office (Haufe-Lexware GmbH & Co. KG, Freiburg), legt in Trello eine Karte mit dem Gutscheincode, dem Namen der beschenkten Person und deinen Angaben an, meldet den Kauf in unserem internen Slack-Kanal und schickt dir den Code und die Rechnung per E-Mail. Der Link in dieser E-Mail öffnet die Karte zum Ausdrucken auf officina.berlin: Die Seite liest Code und Namen aus dem Link, speichert nichts und hat keine Reichweitenmessung. Netlify verarbeitet den Aufruf wie jeden anderen (siehe „Hosting“).
+
+Stripe verarbeitet Zahlungsdaten zum Teil in eigener Verantwortung, zum Beispiel um Betrug zu verhindern und gesetzliche Pflichten zu erfüllen; dafür gilt die <a href="https://stripe.com/de/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Stripe</a>. Lexware, Atlassian, Slack und DigitalOcean verarbeiten die Daten für uns als Auftragsverarbeiter. Soweit Daten außerhalb der EU verarbeitet werden, stützt sich das auf das EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln der EU-Kommission.
+
+Rechnungen und Zahlungsbelege bewahren wir so lange auf, wie das Steuer- und Handelsrecht es verlangt, in der Regel 8 bis 10 Jahre (Art. 6 Abs. 1 lit. c DSGVO). Die übrigen Angaben löschen wir, wenn der Gutschein eingelöst oder abgelaufen ist und keine Ansprüche mehr daraus bestehen können. Löst jemand den Gutschein ein, behandeln wir seine Daten wie eine Anfrage für einen Platz (siehe oben).
+
 ## Kontakt per E-Mail
 
 Wenn du uns schreibst, verarbeiten wir deine E-Mail-Adresse und deine Nachricht, um zu antworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Wir löschen die Nachricht, wenn sie erledigt ist, außer eine gesetzliche Aufbewahrungspflicht gilt.
@@ -97,4 +109,4 @@ Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschun
 
 Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist die Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin.
 
-Stand: November 2026
+Stand: Dezember 2026

@@ -183,6 +183,7 @@
     {%- set alternate = (page.url | locale_links)[0] -%}
     {%- set otherLangUrl = (alternate.url | replace(".html", "")) if alternate else ("/de/" if page.lang == "en" else "/en/") %}
     {%- set otherLang = "de" if page.lang == "en" else "en" %}
+    {% include 'gift-card-banner.njk' %}
     {% include 'header.njk' %}
     <main class="w-full overflow-x-hidden" hx-boost="true">
       {{ content | safe }}
